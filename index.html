@@ -258,189 +258,464 @@
         .exp-header {
             display: flex;
             justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
         }
 
-        .exp-header .role {
-            font-size: 12px;
+        .exp-company {
             font-weight: 700;
             color: #1a365d;
+            font-size: 11.5px;
         }
 
-        .exp-header .period {
+        .exp-period {
             font-size: 10px;
             color: #2b6cb0;
             font-weight: 600;
+            white-space: nowrap;
         }
 
-        .exp-description {
-            margin-top: 8px;
+        .exp-role {
+            font-weight: 600;
             color: #4a5568;
             font-size: 10.5px;
-            line-height: 1.6;
-            text-align: justify;
         }
 
-        .exp-tech {
-            margin-top: 7px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
+        .exp-desc {
+            color: #718096;
+            font-size: 10px;
+            margin-top: 2px;
         }
 
-        .exp-tech span {
-            background: #ebf8ff;
-            color: #2b6cb0;
-            border-radius: 999px;
-            font-size: 9px;
+        /* ===== PROJECTS TABLE ===== */
+        .projects-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5px;
+        }
+
+        .projects-table thead th {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: #fff;
+            padding: 7px 10px;
+            text-align: left;
             font-weight: 600;
-            padding: 3px 10px;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
         }
 
-        .project-card {
+        .projects-table thead th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .projects-table thead th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        .projects-table tbody td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+        }
+
+        .projects-table tbody tr:nth-child(even) {
             background: #f7fafc;
-            border-radius: 12px;
-            padding: 14px 18px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 10px;
         }
 
-        .project-card h4 {
-            font-size: 12px;
+        .projects-table a {
+            color: #2b6cb0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 9.5px;
+        }
+
+        .project-name {
             font-weight: 700;
             color: #1a365d;
-            margin-bottom: 7px;
-        }
-
-        .project-card p {
             font-size: 10.5px;
+        }
+
+        .desc {
             color: #4a5568;
-            line-height: 1.7;
-            margin-bottom: 8px;
+            font-size: 10px;
         }
 
-        .project-card .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
+        .highlight-row {
+            background: #ebf8ff !important;
         }
 
-        .project-card .project-tech span {
-            font-size: 9px;
-            font-weight: 600;
+        .highlight-row .project-name {
             color: #2b6cb0;
-            background: #ebf8ff;
-            border-radius: 999px;
-            padding: 3px 10px;
         }
 
+        /* ===== FOOTER ===== */
         .footer {
             text-align: center;
-            padding: 18px 0 30px;
-            font-size: 10px;
-            color: #718096;
+            padding: 12px;
+            font-size: 9px;
+            color: #a0aec0;
+            border-top: 1px solid #edf2f7;
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+            }
+
+            .header,
+            .projects-table thead th,
+            .skill-tag,
+            .skill-category,
+            .formation-card,
+            .formation-card.highlight {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
         }
     </style>
 </head>
 <body>
     <div class="page">
-        <header class="header">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
             <div class="header-top">
                 <div class="header-left">
                     <h1>Valmar Soares da Silva</h1>
-                    <p class="role">Desenvolvedor Front-end / UI Designer</p>
+                    <div class="role">Técnico em Automação Industrial | Desenvolvedor Web | Mecânico Diesel</div>
+                </div>
+                <div class="header-right">
+                    <div style="font-size: 10.5px; color: #90cdf4;">📍 Itajaí, SC — Brasil</div>
+                </div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="icon">📧</span> itapara30@gmail.com
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📱</span> (47) 99246-0045
+                </div>
+                <div class="contact-item">
+                    <span class="icon">💻</span> <a href="https://github.com/valmarsilva">github.com/valmarsilva</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">💼</span> <a href="https://www.linkedin.com/in/valmar-soares-da-silva">linkedin.com/in/valmar-soares-da-silva</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">🌐</span> <a href="https://www.eletroreparosplacas.com.br">eletroreparosplacas.com.br</a>
+                </div>
+            </div>
+        </div>
 
-                    <div class="contact-grid">
-                        <div class="contact-item"><span class="icon">📍</span>São Paulo, Brasil</div>
-                        <div class="contact-item"><span class="icon">📧</span><a href="mailto:valmar@email.com">valmar@email.com</a></div>
-                        <div class="contact-item"><span class="icon">🌐</span><a href="https://linkedin.com/in/valmar">linkedin.com/in/valmar</a></div>
-                        <div class="contact-item"><span class="icon">🐙</span><a href="https://github.com/valmar">github.com/valmar</a></div>
+        <!-- ===== BODY ===== -->
+        <div class="body">
+
+            <!-- OBJETIVO -->
+            <div class="section">
+                <div class="section-title"><span class="emoji">🎯</span> Objetivo Profissional</div>
+                <p class="objective-text">
+                    Profissional com sólida experiência em manutenção mecânica diesel, automação industrial e desenvolvimento web. Mais de 20 anos de atuação prática em motores diesel, sistemas hidráulicos e pneumáticos, aliados à formação superior em Automação Industrial e habilidades atuais em tecnologias web (React, Next.js, Java). Busco posição onde possa contribuir com minha experiência em manutenção industrial e minhas competências em tecnologia da informação.
+                </p>
+            </div>
+
+            <!-- HABILIDADES TÉCNICAS -->
+            <div class="section">
+                <div class="section-title"><span class="emoji">🔧</span> Habilidades Técnicas</div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>⚙️ Mecânica & Automação</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Motores Diesel</span>
+                            <span class="skill-tag">Injeção Eletrônica Diesel</span>
+                            <span class="skill-tag">Common-Rail</span>
+                            <span class="skill-tag">PLD</span>
+                            <span class="skill-tag">Bombas Injetoras</span>
+                            <span class="skill-tag">Hidráulica Mobil</span>
+                            <span class="skill-tag">Pneumática</span>
+                            <span class="skill-tag">Eletropneumática</span>
+                            <span class="skill-tag">Comandos Elétricos</span>
+                            <span class="skill-tag">Caldeiras</span>
+                            <span class="skill-tag">Tornearia Mecânica</span>
+                            <span class="skill-tag">Geradores Diesel</span>
+                            <span class="skill-tag">Montagem Industrial</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>💻 Tecnologia & Web</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">Vercel</span>
+                            <span class="skill-tag">Git & GitHub</span>
+                            <span class="skill-tag">API REST</span>
+                            <span class="skill-tag">WhatsApp API</span>
+                            <span class="skill-tag">Google Maps API</span>
+                            <span class="skill-tag">Gemini AI</span>
+                            <span class="skill-tag">Arduino</span>
+                            <span class="skill-tag">PIC 18F4550</span>
+                            <span class="skill-tag">Eletrônica Digital/Analógica</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </header>
 
-        <main class="body">
-            <section class="section">
-                <h2 class="section-title"><span class="emoji">🎯</span>Objetivo</h2>
-                <p class="objective-text">Desenvolver interfaces web modernas e responsivas com foco em usabilidade e performance, aplicando boas práticas de front-end, design e acessibilidade.</p>
-            </section>
+            <!-- FORMAÇÃO ACADÊMICA -->
+            <div class="section">
+                <div class="section-title"><span class="emoji">🎓</span> Formação Acadêmica</div>
 
-            <section class="section">
-                <h2 class="section-title"><span class="emoji">💻</span>Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>Front-end</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML</span>
-                            <span class="skill-tag">CSS</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">React</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Design</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">UI</span>
-                            <span class="skill-tag">UX</span>
-                            <span class="skill-tag">Figma</span>
-                            <span class="skill-tag">Prototipação</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title"><span class="emoji">🎓</span>Formação</h2>
                 <div class="formation-card highlight">
-                    <div class="course">Bacharelado em Ciência da Computação</div>
-                    <div class="institution">Universidade Federal de São Paulo</div>
-                    <div class="period">2020 - 2024</div>
+                    <div class="course">🐍 Python e Inteligência Artificial</div>
+                    <div class="institution">Asimov Academy</div>
+                    <div class="period">📚 Cursando atualmente</div>
                 </div>
-            </section>
 
-            <section class="section">
-                <h2 class="section-title"><span class="emoji">📚</span>Cursos</h2>
+                <div class="formation-card highlight">
+                    <div class="course">☕ Java Completo</div>
+                    <div class="institution">DevSuperior</div>
+                    <div class="period">📚 Cursando atualmente</div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="course">Tecnologia em Automação Industrial (Nível Superior)</div>
+                    <div class="institution">FMU — Faculdades Metropolitanas Unidas — São Paulo/SP</div>
+                    <div class="period">📅 Concluído em 2016</div>
+                </div>
+            </div>
+
+            <!-- CURSOS COMPLEMENTARES -->
+            <div class="section">
+                <div class="section-title"><span class="emoji">📖</span> Cursos Complementares</div>
                 <ul class="courses-grid">
-                    <li><span class="course-name">Front-End Avançado</span><span class="course-info">Udemy</span></li>
-                    <li><span class="course-name">Design de Interfaces</span><span class="course-info">Alura</span></li>
-                    <li><span class="course-name">JavaScript Moderno</span><span class="course-info">Pluralsight</span></li>
-                    <li><span class="course-name">Web Accessibility</span><span class="course-info">Coursera</span></li>
+                    <li>
+                        <span class="course-name">🔩 Mecânica Diesel (Motores)</span>
+                        <span class="course-info">SEST/Senat</span>
+                    </li>
+                    <li>
+                        <span class="course-name">⚡ Injeção Eletrônica Diesel PLD e Common-Rail</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🔧 Bombas Injetoras</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🔌 Comandos Elétricos</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🔥 Segurança na Operação de Caldeiras</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">💨 Automação Pneumática</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">📟 Eletrônica Digital / Básica / Analógica</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🔄 Tornearia Mecânica</span>
+                        <span class="course-info">SENAI</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🛢️ Hidráulica Mobil</span>
+                        <span class="course-info">Rexroth</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🤖 Programação Arduino</span>
+                        <span class="course-info">Microgenois</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🔬 Programação Microchip PIC 18F4550</span>
+                        <span class="course-info">Microgenois</span>
+                    </li>
+                    <li>
+                        <span class="course-name">🌐 Desenvolvimento Web Front-end</span>
+                        <span class="course-info">Autodidata</span>
+                    </li>
                 </ul>
-            </section>
+            </div>
 
-            <section class="section">
-                <h2 class="section-title"><span class="emoji">🛠️</span>Experiência</h2>
+            <!-- EXPERIÊNCIA PROFISSIONAL -->
+            <div class="section">
+                <div class="section-title"><span class="emoji">💼</span> Experiência Profissional</div>
                 <ul class="experience-list">
                     <li>
                         <div class="exp-header">
-                            <span class="role">Desenvolvedor Front-end</span>
-                            <span class="period">2024 - Atual</span>
+                            <span class="exp-company">Rodonaves Transportes e Encomendas</span>
+                            <span class="exp-period">11/2023 – 01/2025</span>
                         </div>
-                        <p class="exp-description">Criação de websites responsivos, componentes reutilizáveis e interfaces otimizadas para acessibilidade.</p>
-                        <div class="exp-tech">
-                            <span>React</span>
-                            <span>CSS</span>
-                            <span>TypeScript</span>
+                        <div class="exp-role">Mecânico de Manutenção — Truck e Trailers</div>
+                        <div class="exp-desc">Manutenção preventiva e corretiva em caminhões e carretas.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Macromaq Equipamentos / Onda Engenharia</span>
+                            <span class="exp-period">01/2022 – 08/2023</span>
                         </div>
+                        <div class="exp-role">Técnico Pleno — Empilhadeiras Motor a Gás</div>
+                        <div class="exp-desc">Manutenção de empilhadeiras com motores a combustão interna.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Retífica de Motores Trevo</span>
+                            <span class="exp-period">08/2021 – 05/2022</span>
+                        </div>
+                        <div class="exp-role">Mecânico — Montagem e Desmontagem de Motores</div>
+                        <div class="exp-desc">Retífica, montagem e desmontagem de motores de combustão.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Autônomo — Mecânico Diesel</span>
+                            <span class="exp-period">04/2020 – 07/2020</span>
+                        </div>
+                        <div class="exp-role">Mecânico Diesel Autônomo</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Set Serviços e Eqptos Técnicos Ltda.</span>
+                            <span class="exp-period">02/2017 – 09/2017</span>
+                        </div>
+                        <div class="exp-role">Técnico Mecânico — Geradores 50KVA a 2K/KVA e QTA</div>
+                        <div class="exp-desc">Manutenção em geradores diesel e motores estacionários.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Seitec Geradores</span>
+                            <span class="exp-period">09/2016 – 11/2016</span>
+                        </div>
+                        <div class="exp-role">Técnico — Geradores Diesel e Motores</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Transpass Empresa de Ônibus</span>
+                            <span class="exp-period">07/2015 – 06/2016</span>
+                        </div>
+                        <div class="exp-role">Montador de Motores Diesel</div>
+                        <div class="exp-desc">Montagem de motores diesel para frota de ônibus.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Focco Locadora</span>
+                            <span class="exp-period">11/2014 – 05/2015</span>
+                        </div>
+                        <div class="exp-role">Mecânico Diesel — Geradores 150KVA e Máquinas Elétricas</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">RA Catering</span>
+                            <span class="exp-period">05/2013 – 07/2014</span>
+                        </div>
+                        <div class="exp-role">Mecânico Diesel — Preventiva/Corretiva</div>
+                        <div class="exp-desc">Sistemas hidráulicos, elétricos e manutenção preventiva/corretiva.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Nautimar Peças Náuticas</span>
+                            <span class="exp-period">10/2012 – 01/2013</span>
+                        </div>
+                        <div class="exp-role">Mecânico — Motores Volvo Penta</div>
+                        <div class="exp-desc">Avaliações e manutenção em motores náuticos.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">Vocal Volvo (Grupo Auto Sueco)</span>
+                            <span class="exp-period">11/2010 – 08/2011</span>
+                        </div>
+                        <div class="exp-role">Mecânico Diesel</div>
+                        <div class="exp-desc">Análise de circuitos hidráulicos e eletropneumáticos.</div>
+                    </li>
+                    <li>
+                        <div class="exp-header">
+                            <span class="exp-company">AABC Ambiental</span>
+                            <span class="exp-period">05/2007 – 06/2010</span>
+                        </div>
+                        <div class="exp-role">Mecânico Socorrista</div>
+                        <div class="exp-desc">Análise de motores, manutenção elétrica e atendimento emergencial.</div>
                     </li>
                 </ul>
-            </section>
+            </div>
 
-            <section class="section">
-                <h2 class="section-title"><span class="emoji">🚀</span>Projetos</h2>
-                <div class="project-card">
-                    <h4>Portfólio Interativo</h4>
-                    <p>Site pessoal com animações suaves e seções de trabalhos realizados, totalmente responsivo.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </section>
-        </main>
+            <!-- PROJETOS WEB -->
+            <div class="section">
+                <div class="section-title"><span class="emoji">🚀</span> Projetos Web</div>
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th style="width:28%">Projeto</th>
+                            <th style="width:29%">Link</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td class="project-name">🏆 EletroReparos Placas</td>
+                            <td><a href="https://www.eletroreparosplacas.com.br">eletroreparosplacas.com.br</a></td>
+                            <td class="desc">Site profissional com domínio próprio, formulário de orçamento via WhatsApp, QR Codes e Google Maps</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">🎬 DS Movie</td>
+                            <td><a href="https://github.com/valmarsilva/Ds-movie">github.com/valmarsilva/Ds-movie</a></td>
+                            <td class="desc">Aplicação fullstack Java Spring Boot + React/TypeScript para avaliação de filmes com deploy integrado</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">Mecânica IA App</td>
+                            <td><a href="https://mecanica-ia-app.vercel.app">mecanica-ia-app.vercel.app</a></td>
+                            <td class="desc">Aplicativo com tela explicativa e integração de funcionalidades</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">MecanicaValtec IA</td>
+                            <td><a href="https://mecanicavaltec-ia.vercel.app">mecanicavaltec-ia.vercel.app</a></td>
+                            <td class="desc">Integração com API Gemini para funcionalidades de IA</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">Route Optimizer Pro</td>
+                            <td><a href="https://route-optimizer-pro-one.vercel.app">route-optimizer-pro-one.vercel.app</a></td>
+                            <td class="desc">Sistema de otimização de rotas em tempo real</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">Velocidade Direta (SpeedRight)</td>
+                            <td><a href="https://speedright.vercel.app">speedright.vercel.app</a></td>
+                            <td class="desc">Sistema com QR Code e funcionalidades de velocidade</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">Projeto SDS-3</td>
+                            <td><a href="https://projeto-sds-3.vercel.app">projeto-sds-3.vercel.app</a></td>
+                            <td class="desc">Dashboard com gráficos estáticos e visualização de dados</td>
+                        </tr>
+                        <tr>
+                            <td class="project-name">Your Awesome Landing</td>
+                            <td><a href="https://your-awesome-landing.vercel.app">your-awesome-landing.vercel.app</a></td>
+                            <td class="desc">Landing page profissional com QR Code integrado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <footer class="footer">Currículo online - Valmar Soares da Silva</footer>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Currículo atualizado em Junho/2026 — Valmar Soares da Silva
+        </div>
     </div>
 </body>
 </html>
