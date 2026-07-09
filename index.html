@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Valmar Soares da Silva</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #e8ecf1;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        .page {
+            width: 210mm;
+            margin: 20px auto;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0a1628 0%, #1a365d 50%, #2b6cb0 100%);
+            color: #ffffff;
+            padding: 38px 45px 34px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #38b2ac, #4299e1, #805ad5, #38b2ac);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .header-left h1 {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .header-left .role {
+            font-size: 12.5px;
+            font-weight: 400;
+            color: #90cdf4;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 30px;
+            margin-top: 16px;
+            font-size: 11px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #bee3f8;
+        }
+
+        .contact-item .icon {
+            font-size: 12px;
+            width: 16px;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: #bee3f8;
+            text-decoration: none;
+        }
+
+        /* ===== BODY ===== */
+        .body {
+            padding: 28px 45px 35px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #1a365d;
+            border-bottom: 2.5px solid #2b6cb0;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .section-title .emoji {
+            font-size: 15px;
+        }
+
+        /* ===== OBJETIVO ===== */
+        .objective-text {
+            font-size: 12px;
+            color: #2d3748;
+            line-height: 1.75;
+            text-align: justify;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .skill-category {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-category h4 {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #ebf8ff, #e6fffa);
+            color: #234e52;
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-size: 9.5px;
+            font-weight: 500;
+            border: 1px solid #b2f5ea;
+        }
+
+        /* ===== FORMATION ===== */
+        .formation-card {
+            background: linear-gradient(135deg, #f7fafc, #ebf8ff);
+            border-left: 5px solid #2b6cb0;
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 10px;
+        }
+
+        .formation-card.highlight {
+            background: linear-gradient(135deg, #ebf8ff, #e6fffa);
+            border-left: 5px solid #38b2ac;
+        }
+
+        .formation-card .course {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1a365d;
+        }
+
+        .formation-card .institution {
+            font-size: 11.5px;
+            color: #4a5568;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .formation-card .period {
+            font-size: 10.5px;
+            color: #2b6cb0;
+            font-weight: 600;
+            margin-top: 4px;
+            display: inline-block;
+            background: #ebf8ff;
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+
+        .formation-card.highlight .period {
+            color: #234e52;
+            background: #e6fffa;
+        }
+
+        /* ===== COURSES - TWO COLUMNS ===== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            list-style: none;
+        }
+
+        .courses-grid li {
+            padding: 5px 0;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 10.5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .courses-grid li:last-child,
+        .courses-grid li:nth-last-child(2) {
+            border-bottom: none;
+        }
+
+        .course-name {
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        .course-info {
+            color: #718096;
+            font-size: 10px;
+        }
+
+        /* ===== EXPERIENCE ===== */
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            padding: 10px 14px;
+            border-left: 3px solid #e2e8f0;
+            margin-bottom: 6px;
+            background: #fafcfd;
+            border-radius: 0 8px 8px 0;
+            font-size: 11px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .exp-header .role {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a365d;
+        }
+
+        .exp-header .period {
+            font-size: 10px;
+            color: #2b6cb0;
+            font-weight: 600;
+        }
+
+        .exp-description {
+            margin-top: 8px;
+            color: #4a5568;
+            font-size: 10.5px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .exp-tech {
+            margin-top: 7px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .exp-tech span {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 10px;
+        }
+
+        .project-card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 10px;
+        }
+
+        .project-card h4 {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 7px;
+        }
+
+        .project-card p {
+            font-size: 10.5px;
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .project-card .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .project-card .project-tech span {
+            font-size: 9px;
+            font-weight: 600;
+            color: #2b6cb0;
+            background: #ebf8ff;
+            border-radius: 999px;
+            padding: 3px 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 18px 0 30px;
+            font-size: 10px;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div class="header-top">
+                <div class="header-left">
+                    <h1>Valmar Soares da Silva</h1>
+                    <p class="role">Desenvolvedor Front-end / UI Designer</p>
+
+                    <div class="contact-grid">
+                        <div class="contact-item"><span class="icon">📍</span>São Paulo, Brasil</div>
+                        <div class="contact-item"><span class="icon">📧</span><a href="mailto:valmar@email.com">valmar@email.com</a></div>
+                        <div class="contact-item"><span class="icon">🌐</span><a href="https://linkedin.com/in/valmar">linkedin.com/in/valmar</a></div>
+                        <div class="contact-item"><span class="icon">🐙</span><a href="https://github.com/valmar">github.com/valmar</a></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="body">
+            <section class="section">
+                <h2 class="section-title"><span class="emoji">🎯</span>Objetivo</h2>
+                <p class="objective-text">Desenvolver interfaces web modernas e responsivas com foco em usabilidade e performance, aplicando boas práticas de front-end, design e acessibilidade.</p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><span class="emoji">💻</span>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Front-end</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Design</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">UI</span>
+                            <span class="skill-tag">UX</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Prototipação</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><span class="emoji">🎓</span>Formação</h2>
+                <div class="formation-card highlight">
+                    <div class="course">Bacharelado em Ciência da Computação</div>
+                    <div class="institution">Universidade Federal de São Paulo</div>
+                    <div class="period">2020 - 2024</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><span class="emoji">📚</span>Cursos</h2>
+                <ul class="courses-grid">
+                    <li><span class="course-name">Front-End Avançado</span><span class="course-info">Udemy</span></li>
+                    <li><span class="course-name">Design de Interfaces</span><span class="course-info">Alura</span></li>
+                    <li><span class="course-name">JavaScript Moderno</span><span class="course-info">Pluralsight</span></li>
+                    <li><span class="course-name">Web Accessibility</span><span class="course-info">Coursera</span></li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><span class="emoji">🛠️</span>Experiência</h2>
+                <ul class="experience-list">
+                    <li>
+                        <div class="exp-header">
+                            <span class="role">Desenvolvedor Front-end</span>
+                            <span class="period">2024 - Atual</span>
+                        </div>
+                        <p class="exp-description">Criação de websites responsivos, componentes reutilizáveis e interfaces otimizadas para acessibilidade.</p>
+                        <div class="exp-tech">
+                            <span>React</span>
+                            <span>CSS</span>
+                            <span>TypeScript</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><span class="emoji">🚀</span>Projetos</h2>
+                <div class="project-card">
+                    <h4>Portfólio Interativo</h4>
+                    <p>Site pessoal com animações suaves e seções de trabalhos realizados, totalmente responsivo.</p>
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">Currículo online - Valmar Soares da Silva</footer>
+    </div>
+</body>
+</html>
